@@ -2,69 +2,52 @@
 
 **XP3R1MENT | Independent Mathematical Research**
 
-Computational investigations, mathematical arguments, and reproducible experiments related to open problems attributed to Paul Erdős.
-
-## Research overview
-
-This repository documents computer-assisted investigations of selected Erdős problems, including number theory, extremal combinatorics, graph theory, and Ramsey theory.
-
-Our objective is to make research materials accessible for independent examination, replication, and mathematical review.
+This repository collects computer-assisted investigations of problems posed by Paul Erdős. The first study provides finite numerical bounds, the data supporting them and programs for checking each claim.
 
 ## Current investigations
 
 | Problem | Research topic | Status |
 |---|---|---|
-| Erdős #687 | Jacobsthal's function and residue-class coverings | Computational bounds reported; independent verification pending |
-| Erdős #552 | Cycle–star Ramsey numbers | Proposed exact infinite family; expert review pending |
-| Erdős #85 | Minimum-degree thresholds in C₄-free graphs | Proposed consequence; review pending |
-| Erdős #854 | Gaps between consecutive integers coprime to primorials | Computational findings; independent verification pending |
+| [Erdős #687](erdos-687/) | Jacobsthal's function on primorials | Review draft v0.1.1. Local verification passed. External review pending. |
+| Erdős #552 | Cycle–star Ramsey numbers | Proposed formula for a subfamily. Literature and expert review pending. |
+| Erdős #85 | Minimum degree forcing a four-cycle | Proposed consequence of the cycle–star study. Review pending. |
+| Erdős #854 | Gaps between consecutive integers coprime to primorials | Finite computations. External verification pending. |
 
-## Featured investigation: Erdős #687
+## Featured investigation · Erdős #687
 
-The research draft dated December 20, 2026, reports the following computer-assisted bounds:
+**[Read the paper](erdos-687/manuscript/paper.pdf)** · [Run the checks](erdos-687/README.md) · [Inspect the audit](erdos-687/audit/REVIEW.md) · [Browse the certificates](erdos-687/certificates/)
 
-\[
+Let $P_k$ be the product of the first $k$ primes. Write $h(k)$ for the largest gap between consecutive integers coprime to $P_k$. The review draft of 22 December 2026 gives the following bounds.
+
+$$
 3576 \leq h(150) \leq 6698
-\]
+$$
 
-\[
+$$
 5318 \leq h(200) \leq 11798
-\]
+$$
 
-The accompanying research package describes residue-class certificates, computational search procedures, and verification methods implemented in Python and C++.
+The two intervals are narrower than those in [Alben Weeks, version 1, Table 4](https://hexagonmath.org/pdf/2610.00660v1#page=32). This comparison concerns that specific preprint. The exact maxima and the general growth rate remain undetermined by our work. The [Formal Conjectures entry](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB687%C2%BB/) distinguishes the subquadratic result from the remaining questions.
 
-These are finite bounds and do not resolve the general asymptotic question associated with Erdős problem #687.
+## Reproducibility
 
-## Verification and reproducibility
-
-The project aims to provide:
-
-- Source code and verification scripts.
-- Machine-readable computational certificates.
-- Mathematical explanations and supporting arguments.
-- Reproduction instructions and execution logs.
-- References to prior work and known results.
-
-Research claims will be distinguished from independently verified results.
+The package contains six lower-bound witnesses and two upper-bound tables. Local checks covered 121,334 interior greatest-common-divisor tests. Separate C++ and NumPy programs each checked all 31,042 integer inequalities. The search programs are optional for verification.
 
 ## Research status
 
-**Preliminary research — not peer reviewed.**
+**Preliminary research. Independent replication and peer review are pending.**
 
-The current materials were generated with substantial assistance from OpenAI Codex. They have not undergone independent mathematical peer review or formal proof-system verification.
-
-No claim of priority, definitive resolution of an open problem, or eligibility for a mathematical prize is made.
+The project used OpenAI Codex and ChatGPT extensively for the computations, code, mathematical arguments and writing. See the [contribution statement](erdos-687/audit/REVIEW.md). We make no claim of global priority, a complete solution or eligibility for a prize.
 
 ## Research identity
 
-**Organization:** XP3R1MENT  
-**GitHub:** ENVDEVAI-XP3R1MENT  
-**Research areas:** Mathematics, computational science, and artificial intelligence.
+**Project** · XP3R1MENT  
+**Project director** · Victor Manuel Ruidias Girón · [ORCID 0009-0006-9621-4178](https://orcid.org/0009-0006-9621-4178)  
+**GitHub** · [ENVDEVAI-XP3R1MENT](https://github.com/ENVDEVAI-XP3R1MENT)  
+**Research areas** · Mathematics, computational science and artificial intelligence.
 
 ## Open review
 
-Independent mathematical scrutiny, computational replication, and constructive technical feedback are welcome.
-
----
+We welcome independent checks. When reporting a discrepancy, please include the study version, the affected certificate or claim, the command used, the software versions and the observed output.
 
 *Research archive initiated in December 2026.*

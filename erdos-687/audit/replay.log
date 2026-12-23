@@ -1,0 +1,12 @@
+PASS certificate SHA-256 manifest (8 files) and upper headers
+PASS k=100 p=541 h>=2058 Y>=2057; 2057 individual gcd tests
+PASS k=150 p=863 h>=3576 Y>=3575; 3575 individual gcd tests
+PASS k=200 p=1223 h>=5318 Y>=5317; 5317 individual gcd tests
+PASS k=500 p=3571 h>=17326 Y>=17325; 17325 individual gcd tests
+PASS k=1000 p=7919 h>=41004 Y>=41003; 41003 individual gcd tests
+PASS k=1229 p=9973 h>=52058 Y>=52057; 52057 individual gcd tests
+VERIFIED k=150 p=863 h<=6698 Y<=6697 period=4849845 checked_starts=2424923 records=21652 slack=1..1009
+VERIFIED k=200 p=1223 h<=11798 Y<=11797 period=4849845 checked_starts=2424923 records=9390 slack=1..765
+OK k=150 m=3349 h<=6698 records=21652 min_slack=1 max_slack=1009
+OK k=200 m=5899 h<=11798 records=9390 min_slack=1 max_slack=765
+ALL SELECTED CHECKS PASSED

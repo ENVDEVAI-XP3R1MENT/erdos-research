@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,xcolor,hyperref}
+\geometry{margin=26mm}
+\hypersetup{pdftitle={Integer certificates for finite bounds on Jacobsthal’s function on primorials},pdfsubject={XP-MATH-001 | Erdős 687 | Review draft 0.1.1},pdfauthor={XP3R1MENT},colorlinks=true,citecolor=teal!65!black,linkcolor=blue!55!black,urlcolor=blue!55!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Integer certificates for finite bounds on\\ Jacobsthal's function on primorials\\[5pt]
+\large A computational contribution to Erd\H{o}s problem 687}
+\author{XP3R1MENT}
+\date{\small \textbf{Project director} \quad Victor Manuel Ruidias Gir\'on \quad \href{https://orcid.org/0009-0006-9621-4178}{ORCID 0009-0006-9621-4178}\\[6pt]22 December 2026}
+
+\begin{document}
+\maketitle
+\begin{center}\small Research note XP-MATH-001 $\cdot$ Review draft v0.1.1 $\cdot$ Not peer reviewed\end{center}
+\begin{abstract}
+Let $h(k)$ be the largest gap between consecutive integers coprime to the product of the first $k$ primes. We give explicit certificates for
+$3576\le h(150)\le6698$ and $5318\le h(200)\le11798$, and lower bounds for $k=100,500,1000,1229$.
+For each upper bound, a symmetry reduction leaves $2{,}424{,}923$ possible starts. We group these starts and give a nonnegative integer weight vector for each group. Across both cases, $31{,}042$ strict inequalities exclude all candidate coverings at the tested lengths. The certificates can be checked using integer arithmetic without rerunning the numerical search. We compare the finite bounds at $k=100,150,200$ with Weeks (2026, v1). The results leave both the exact maxima at these indices and the general asymptotic order undetermined.
+\end{abstract}
+\noindent\textbf{Keywords} \quad Jacobsthal function, primorial, residue covering, computational certificates.\\
+\textbf{MSC (2020)} \quad 11Y16, 11N05, 05B40.
+\section{Problem and notation}
+Let $p_k$ be the $k$th prime and $P_k=\prod_{i=1}^{k}p_i$. For a positive modulus $N$, let $j(N)$ denote the largest distance between consecutive integers coprime to $N$. Equivalently, it is the least positive length of an interval that always contains an integer coprime to $N$. Set $h(k)=j(P_k)$. We reserve $H(k)$ for the maximum of $j(N)$ over moduli with at most $k$ distinct prime divisors. These functions need not be equal \cite{hajdu}.
+For $x\ge2$, define $Y(x)$ as the maximum length $y$ of an initial interval of positive integers that can be covered by choosing one residue class modulo each prime at most $x$. Problem 687 asks for estimates for $Y(x)$ \cite{catalogue}.
+\begin{lemma}
+For $x\ge2$, $Y(x)=j(\prod_{p\le x}p)-1$. In particular, $h(k)=Y(p_k)+1$.
+\end{lemma}
+\begin{proof}
+If the classes $r_p$ cover $1,\ldots,y$, the Chinese remainder theorem provides $a$ with $a\equiv-r_p\pmod p$ simultaneously. Thus all integers $a+1,\ldots,a+y$ have a prime factor in the primorial. Conversely, from any such non-coprime interval, the residues $-a\pmod p$ give a covering. The maximum run of non-coprime integers has length one less than the largest gap between consecutive coprime integers.
+\end{proof}
+This equivalence also appears in Ford et al. \cite[Eq.~(1.3)]{ford}. They establish $Y(x)\gg x\log x\log_3 x/\log_2 x$, where $\log_i$ denotes the $i$-fold iterated logarithm. Recent work reports $H(k)\ll k^2/(\log\log(3k))^2$ \cite{openai}. Hence $Y(x)=o(x^2)$ by $k=\pi(x)\ll x/\log x$. Banthia reports the stronger bound $Y(x)\ll x^2/(\log x)^{2+1/8}$ \cite{banthia}. Formal Conjectures lists the subquadratic question as solved and both the order of magnitude and the near-linear bound $Y(x)=O_\varepsilon(x^{1+\varepsilon})$ for all $\varepsilon>0$ as open \cite{catalogue}. The present work concerns finite values only.
+\section{Main certified results}
+\begin{theorem}[Finite computer-assisted bounds]
+The accompanying certificates establish
+\[
+3576\le h(150)\le6698,\qquad 5318\le h(200)\le11798.
+\]
+They also establish the six lower bounds in Table~\ref{tab:lower}.
+\end{theorem}
+\begin{table}[h!]
+\centering
+\caption{Constructive lower bounds. Between the two coprime endpoints lie $D-1$ covered positions.}\label{tab:lower}
+\begin{tabular}{rrrr}
+\toprule
+$k$ & $p_k$ & $Y(p_k)\ge$ & $h(k)\ge D$\\
+\midrule
+100 & 541 & 2057 & 2058\\
+150 & 863 & 3575 & 3576\\
+200 & 1223 & 5317 & 5318\\
+500 & 3571 & 17325 & 17326\\
+1000 & 7919 & 41003 & 41004\\
+1229 & 9973 & 52057 & 52058\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[h!]
+\centering
+\caption{Comparison to Weeks \cite[Theorem 8.1 and Table 4]{weeks}. A dagger marks the upper bound imported from that work without a new check.}\label{tab:comparison}
+\begin{tabular}{rccc}
+\toprule
+$k$ & Weeks v1 interval & Revised interval & Width reduction\\
+\midrule
+100 & $[2054,2798]$ & $[2058,2798]^\dagger$ & 4\\
+150 & $[3558,6898]$ & $[3576,6698]$ & 218\\
+200 & $[5172,11998]$ & $[5318,11798]$ & 346\\
+\bottomrule
+\end{tabular}
+\end{table}
+The data do not establish optimality of either endpoint. Earlier computational methods include Costello and Watts \cite{costello} and Ziller and Morack \cite{ziller}. Weeks's later preprint \cite{weeks2} repeats the earlier lower bounds at indices 100, 150 and 200 and develops explicit bounds valid for all indices. Our comparison is restricted to the specific numerical results in Table~\ref{tab:comparison}. We make no claim of global priority.
+\section{Lower certificates}
+Each JSON file specifies $k$, the proposed gap $D$, one residue $r_i$ for each prime $p_i$ in increasing order, and a decimal string $a$. The certificate checks
+\[
+0<a<a+D<P_k,\quad a+r_i\equiv0\pmod {p_i},
+\]
+\[
+\gcd(a,P_k)=\gcd(a+D,P_k)=1,\qquad
+\gcd(a+s,P_k)>1\quad(1\le s<D).
+\]
+These conditions yield consecutive coprime endpoints separated by $D$, proving $h(k)\ge D$. The verifier computes the gcd at every interior integer. The six files require $121{,}334$ interior gcd evaluations in total.
+The search used mixed-integer linear programming and local reassignment of residue classes, keeping an initial block of primes fixed. Multi-position classes are chosen for remaining primes and unused primes can cover remaining single positions. For $k=100$ we computed the initial residues as $-a_{100}\bmod p_i$ from the integer printed by Weeks \cite[p.~34]{weeks}. The search reassigned some residues and increased the gap from 2054 to 2058. The other starting points came from an earlier XP3R1MENT computation. The final certificate does not depend on solver optimality claims or floating-point tolerances. The package includes the initial residues and the six final search outputs.
+\section{Upper certificates}
+\subsection{Parity and a finite wheel}
+Suppose an interval of length $2m$ is covered using one residue for each of the first $k$ primes. Exactly $m$ positions avoid the chosen residue modulo 2. Write these positions as $b+2i$ for $0\le i<m$. Since 2 is invertible modulo an odd prime, the problem reduces to covering $m$ consecutive indices by one residue modulo each odd prime through $p_k$. It suffices to exclude this reduced covering.
+Put $L=3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19=4849845$. A translation can normalize all seven classes modulo these primes to zero by the Chinese remainder theorem. Later primes still have arbitrary residues. Thus the remaining positions are
+\[
+T_a=\{z\in[a,a+m-1]\cap\mathbb Z:\gcd(z,L)=1\}.
+\]
+A translation by a multiple of $L$ changes only the labels of residue classes for later primes, so the starting point is considered modulo $L$. Reflection replaces $a$ by $1-m-a$ and negates all residues. If $a_0$ solves $2a_0\equiv1-m\pmod L$, every orbit of this involution has a representative $a_0+u$ for $0\le u<(L+1)/2$. Thus there are exactly $2{,}424{,}923$ representatives, including the unique fixed point.
+\subsection{Group certificates and weighted inequalities}
+A record $(u,b)$ represents the contiguous group of offsets $u,u+1,\ldots,u+b-1$ with $1\le b\le m$. Its common survivor set is
+\[
+S=\{z\in[a_0+u+b-1,a_0+u+m-1]\cap\mathbb Z:\gcd(z,L)=1\}.
+\]
+Since $S\subseteq T_{a_0+v}$ for every represented $v$, excluding a covering of $S$ excludes them all.
+\begin{lemma}[Integer weight obstruction]
+If nonnegative weights $w_z$ on $S$ satisfy
+\[
+\Delta=\sum_{z\in S} w_z-\sum_{i=9}^k\max_{0\le r<p_i}
+\sum_{\substack{z\in S\\z\equiv r\ (\mathrm{mod}\ p_i)}} w_z>0,
+\]
+then no choice of one residue class per prime $p_9,\ldots,p_k$ covers $S$.
+\end{lemma}
+\begin{proof}
+For a covering, the total weight of $S$ cannot exceed the sum of weights in its chosen classes. Each class weight is at most its prime-specific maximum. Nonnegativity ensures overlaps never increase the weight of the union beyond the sum. This contradicts $\Delta>0$.
+\end{proof}
+Each certificate file partitions the representative offsets without omissions or overlaps. For each group, the verifier recomputes $S$ and checks the strict integer inequality. This excludes any covering of length $2m$. Therefore $Y(p_k)\le2m-1$ and $h(k)\le2m$.
+\begin{table}[h!]
+\centering
+\caption{Upper certificate replay results. All representative starts are covered by the partition. The slack is the integer $\Delta$.}
+\begin{tabular}{rrrrrr}
+\toprule
+$k$ & $m$ & $a_0$ & Groups & $\min\Delta$ & $\max\Delta$\\
+\midrule
+150 & 3349 & 4848171 & 21652 & 1 & 1009\\
+200 & 5899 & 4846896 & 9390 & 1 & 765\\
+\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{First record for $k=200$.}
+The first group has $u=0$ and $b=260$. Its common set contains $1{,}924$ positions. The weights sum to $278{,}161$, whereas the sum of the individual maxima over the remaining primes is $277{,}975$. The margin of $186$ excludes all 260 starts in this group. The other records are checked in the same way.
+\subsection{Certificate encoding and exact arithmetic}
+A file starts with an ASCII line containing $k,m,8$ and the number of records. Each record starts with an ASCII line containing $u,b,|S|$, followed immediately by $|S|$ unsigned byte weights, one for each position of $S$ in increasing order. Headers end in a line feed. No separator follows the bytes. The value 8 counts the initially treated primes including 2.
+The C++17 verifier reconstructs primes by trial division, generates survivors by gcd, and sums weights into residue buckets. The Python/NumPy verifier builds a sieve of survivor positions and sums progressions using reshaped integer arrays. Translation permutes buckets but preserves their maximum. Both check the complete partition, data lengths and strictly positive margins. With stored weights at most 255, $k\le200$ and $m\le8000$, the total magnitude of contributions is bounded by $200\cdot8000\cdot255<2^{31}$. Signed 32-bit arithmetic therefore suffices for these sums. The numerical optimizer only proposes weights. An unsuccessful weight search supplies no proof.
+\section{Reproducibility and scope}
+The directory \path{erdos-687/} includes the eight certificates, verification code, search programs and replay logs. For the tested configuration, use Python 3.12, NumPy 2.3.5 and a C++17 compiler. Run these commands from that directory.
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python verification/run_all.py --upper both
+python verification/test_rejections.py
+\end{verbatim}
+The runner checks the eight file digests and both upper file headers. It then checks all lower witnesses directly and replays both upper tables in C++ and NumPy. For a single upper implementation, select \texttt{--upper numpy} or \texttt{--upper cpp}. The rejection tests check the specific diagnostic for each alteration. Both upper implementations test the same three corruptions. The lower verifier tests three other corruptions. All nine checks passed locally on 22 December 2026.
+
+This study supplies finite bounds. The original optimization runs have not all been repeated. External review, an exhaustive comparison with prior results and proof-assistant verification remain outstanding. We make no claim to a prize.
+
+\paragraph{Contributions and disclosure.}
+\href{https://orcid.org/0009-0006-9621-4178}{Victor Manuel Ruidias Gir\'on} directed the project and selected the problem. His role as project director does not imply authorship of the mathematical proof. OpenAI Codex and ChatGPT generated the search and verification code, computed the certificates, developed the mathematical arguments and drafted and revised the text under human direction. Both implementations were run within the project. Independent human replication and peer review are pending.
+
+\paragraph{Data and code.}
+The review package is prepared for the
+\href{https://github.com/ENVDEVAI-XP3R1MENT/erdos-research}{XP3R1MENT research repository}. The file \path{search/README.md} documents the seed data, attribution and optional search commands. The file \path{audit/replay.log} records the local results.
+\clearpage
+\begin{thebibliography}{10}
+\bibitem{catalogue} Formal Conjectures, \emph{Erd\H{o}s problem 687}, statement and status, accessed 22 Dec. 2026. \href{https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/\%C2\%AB687\%C2\%BB/}{Source}.
+\bibitem{ford} K. Ford, B. Green, S. Konyagin, J. Maynard, T. Tao, \emph{Long gaps between primes}, J. Amer. Math. Soc. 31 (2018), 65--105. \href{https://arxiv.org/abs/1412.5029}{arXiv:1412.5029}.
+\bibitem{hajdu} L. Hajdu, N. Saradha, \emph{Disproof of a conjecture of Jacobsthal}, Math. Comp. 81 (2012), 2461--2471. \href{https://doi.org/10.1090/S0025-5718-2012-02581-6}{DOI}.
+\bibitem{costello} F. Costello, P. Watts, \emph{An upper bound on Jacobsthal's function}, Math. Comp. 84 (2015), 1389--1399. \href{https://doi.org/10.1090/S0025-5718-2014-02896-2}{DOI}. \href{https://arxiv.org/abs/1208.5342}{Earlier preprint}.
+\bibitem{ziller} M. Ziller, J. F. Morack, \emph{Algorithmic concepts for the computation of Jacobsthal's function}, preprint, 2017. \href{https://arxiv.org/abs/1611.03310}{arXiv:1611.03310v2}.
+\bibitem{weeks} A. Weeks, \emph{Computing Jacobsthal's function on primorials: exact values and constructive bounds}, Hexagon preprint, Oct. 2026. \href{https://hexagonmath.org/2610.00660v1}{hexagon:2610.00660v1}.
+\bibitem{weeks2} A. Weeks, \emph{Explicit polynomial bounds for Jacobsthal's function}, Hexagon preprint, Nov. 2026. \href{https://hexagonmath.org/2611.01459v1}{hexagon:2611.01459v1}.
+\bibitem{openai} OpenAI, \emph{A quadratic bound for Jacobsthal's function}, preprint, 25 Sep. 2026. \href{https://github.com/openai/math/blob/main/lean/docs/021.md}{Updated formalization notes and bound}.
+\bibitem{banthia} R. Banthia, \emph{A logarithmic gain for unrestricted prime coverings}, 2026. \href{https://delphi.science/r/palomar/PALOMAR-2026-12-04-000091}{Palomar registry}.
+\end{thebibliography}
+\end{document}

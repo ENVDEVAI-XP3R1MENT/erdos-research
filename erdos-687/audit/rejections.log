@@ -1,0 +1,10 @@
+PASS rejected lower gap (wrong gap)
+PASS rejected lower left (residue mismatch)
+PASS rejected lower residues (residue mismatch)
+PASS rejected upper truncated (C++, ERROR: missing weights)
+PASS rejected upper truncated (NumPy, ValueError: truncated)
+PASS rejected upper zero-weights (C++, ERROR: invalid inequality)
+PASS rejected upper zero-weights (NumPy, ValueError: ('bad dual', 0))
+PASS rejected upper partition-gap (C++, ERROR: gap or overlap in range of starts)
+PASS rejected upper partition-gap (NumPy, ValueError: partition)
+ALL 9 REJECTION CHECKS PASSED

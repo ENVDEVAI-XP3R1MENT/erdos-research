@@ -2,21 +2,21 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,xcolor,hyperref}
 \geometry{margin=26mm}
-\hypersetup{pdftitle={Integer certificates for finite bounds on Jacobsthal’s function on primorials},pdfsubject={XP-MATH-001 | Erdős 687 | Review draft 0.1.1},pdfauthor={XP3R1MENT},colorlinks=true,citecolor=teal!65!black,linkcolor=blue!55!black,urlcolor=blue!55!black}
+\hypersetup{pdftitle={Integer certificates for finite bounds on Jacobsthal’s function on primorials},pdfsubject={XP-MATH-001 | Erdős 687 | Review draft 0.1.2},pdfauthor={XP3R1MENT},colorlinks=true,citecolor=teal!65!black,linkcolor=blue!55!black,urlcolor=blue!55!black}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \title{Integer certificates for finite bounds on\\ Jacobsthal's function on primorials\\[5pt]
 \large A computational contribution to Erd\H{o}s problem 687}
 \author{XP3R1MENT}
-\date{\small \textbf{Project director} \quad Victor Manuel Ruidias Gir\'on \quad \href{https://orcid.org/0009-0006-9621-4178}{ORCID 0009-0006-9621-4178}\\[6pt]22 December 2026}
+\date{\small \textbf{Project director} \quad Victor Manuel Ruidias Gir\'on \quad \href{https://orcid.org/0009-0006-9621-4178}{ORCID 0009-0006-9621-4178}\\[6pt]28 December 2026}
 
 \begin{document}
 \maketitle
-\begin{center}\small Research note XP-MATH-001 $\cdot$ Review draft v0.1.1 $\cdot$ Not peer reviewed\end{center}
+\begin{center}\small Research note XP-MATH-001 $\cdot$ Review draft v0.1.2 $\cdot$ Not peer reviewed\end{center}
 \begin{abstract}
 Let $h(k)$ be the largest gap between consecutive integers coprime to the product of the first $k$ primes. We give explicit certificates for
 $3576\le h(150)\le6698$ and $5318\le h(200)\le11798$, and lower bounds for $k=100,500,1000,1229$.
-For each upper bound, a symmetry reduction leaves $2{,}424{,}923$ possible starts. We group these starts and give a nonnegative integer weight vector for each group. Across both cases, $31{,}042$ strict inequalities exclude all candidate coverings at the tested lengths. The certificates can be checked using integer arithmetic without rerunning the numerical search. We compare the finite bounds at $k=100,150,200$ with Weeks (2026, v1). The results leave both the exact maxima at these indices and the general asymptotic order undetermined.
+For each upper bound, a symmetry reduction leaves $2{,}424{,}923$ possible starts. We group these starts and give a nonnegative integer weight vector for each group. Across both cases, $31{,}042$ strict inequalities exclude all candidate coverings at the tested lengths. The certificates can be checked using integer arithmetic without rerunning the numerical search. The intervals at $k=150,200$ narrow those of Weeks (2026, v1). At $k=100$ we also check two earlier examples of Azi giving $h(100)\ge2070$. The results leave both the exact maxima at these indices and the general asymptotic order undetermined.
 \end{abstract}
 \noindent\textbf{Keywords} \quad Jacobsthal function, primorial, residue covering, computational certificates.\\
 \textbf{MSC (2020)} \quad 11Y16, 11N05, 05B40.
@@ -40,7 +40,7 @@ They also establish the six lower bounds in Table~\ref{tab:lower}.
 \end{theorem}
 \begin{table}[h!]
 \centering
-\caption{Constructive lower bounds. Between the two coprime endpoints lie $D-1$ covered positions.}\label{tab:lower}
+\caption{The six original project witnesses. Each gap $D$ has $D-1$ covered positions.}\label{tab:lower}
 \begin{tabular}{rrrr}
 \toprule
 $k$ & $p_k$ & $Y(p_k)\ge$ & $h(k)\ge D$\\
@@ -56,18 +56,23 @@ $k$ & $p_k$ & $Y(p_k)\ge$ & $h(k)\ge D$\\
 \end{table}
 \begin{table}[h!]
 \centering
-\caption{Comparison to Weeks \cite[Theorem 8.1 and Table 4]{weeks}. A dagger marks the upper bound imported from that work without a new check.}\label{tab:comparison}
+\caption{Intervals compared with Weeks \cite[Theorem 8.1 and Table 4]{weeks}.}\label{tab:comparison}
 \begin{tabular}{rccc}
 \toprule
-$k$ & Weeks v1 interval & Revised interval & Width reduction\\
+$k$ & Weeks v1 interval & Project interval & Width reduction\\
 \midrule
-100 & $[2054,2798]$ & $[2058,2798]^\dagger$ & 4\\
 150 & $[3558,6898]$ & $[3576,6698]$ & 218\\
 200 & $[5172,11998]$ & $[5318,11798]$ & 346\\
 \bottomrule
 \end{tabular}
 \end{table}
-The data do not establish optimality of either endpoint. Earlier computational methods include Costello and Watts \cite{costello} and Ziller and Morack \cite{ziller}. Weeks's later preprint \cite{weeks2} repeats the earlier lower bounds at indices 100, 150 and 200 and develops explicit bounds valid for all indices. Our comparison is restricted to the specific numerical results in Table~\ref{tab:comparison}. We make no claim of global priority.
+\noindent At $k=100$, Table~\ref{tab:lower} records the project's own gap of 2058. Azi \cite{azi} had already given two examples proving $h(100)\ge2070$. For each starting integer $A$ printed there, direct computation gives
+\[
+\{i\in\{0,\ldots,2070\}:\gcd(A+i,P_{100})=1\}=\{0,2070\}.
+\]
+The separate check of these examples leaves the original six files unchanged.
+
+Earlier computational methods include Costello and Watts \cite{costello} and Ziller and Morack \cite{ziller}. Weeks \cite{weeks2} also gives bounds for all indices. Table~\ref{tab:comparison} compares only with the specified version. We make no claim of optimality or global priority.
 \section{Lower certificates}
 Each JSON file specifies $k$, the proposed gap $D$, one residue $r_i$ for each prime $p_i$ in increasing order, and a decimal string $a$. The certificate checks
 \[
@@ -78,7 +83,7 @@ Each JSON file specifies $k$, the proposed gap $D$, one residue $r_i$ for each p
 \gcd(a+s,P_k)>1\quad(1\le s<D).
 \]
 These conditions yield consecutive coprime endpoints separated by $D$, proving $h(k)\ge D$. The verifier computes the gcd at every interior integer. The six files require $121{,}334$ interior gcd evaluations in total.
-The search used mixed-integer linear programming and local reassignment of residue classes, keeping an initial block of primes fixed. Multi-position classes are chosen for remaining primes and unused primes can cover remaining single positions. For $k=100$ we computed the initial residues as $-a_{100}\bmod p_i$ from the integer printed by Weeks \cite[p.~34]{weeks}. The search reassigned some residues and increased the gap from 2054 to 2058. The other starting points came from an earlier XP3R1MENT computation. The final certificate does not depend on solver optimality claims or floating-point tolerances. The package includes the initial residues and the six final search outputs.
+The search used mixed-integer linear programming and local reassignment of residue classes, keeping an initial block of primes fixed. Multi-position classes are chosen for remaining primes and unused primes can cover remaining single positions. For $k=100$ we computed the initial residues as $-a_{100}\bmod p_i$ from the integer printed by Weeks \cite[p.~34]{weeks}. Reassigning some residues increased this particular gap from 2054 to 2058. The other starting points came from an earlier XP3R1MENT computation. The final certificate does not depend on solver optimality claims or floating-point tolerances. The package includes the initial residues and the six final search outputs.
 \section{Upper certificates}
 \subsection{Parity and a finite wheel}
 Suppose an interval of length $2m$ is covered using one residue for each of the first $k$ primes. Exactly $m$ positions avoid the chosen residue modulo 2. Write these positions as $b+2i$ for $0\le i<m$. Since 2 is invertible modulo an odd prime, the problem reduces to covering $m$ consecutive indices by one residue modulo each odd prime through $p_k$. It suffices to exclude this reduced covering.
@@ -123,22 +128,24 @@ The first group has $u=0$ and $b=260$. Its common set contains $1{,}924$ positio
 A file starts with an ASCII line containing $k,m,8$ and the number of records. Each record starts with an ASCII line containing $u,b,|S|$, followed immediately by $|S|$ unsigned byte weights, one for each position of $S$ in increasing order. Headers end in a line feed. No separator follows the bytes. The value 8 counts the initially treated primes including 2.
 The C++17 verifier reconstructs primes by trial division, generates survivors by gcd, and sums weights into residue buckets. The Python/NumPy verifier builds a sieve of survivor positions and sums progressions using reshaped integer arrays. Translation permutes buckets but preserves their maximum. Both check the complete partition, data lengths and strictly positive margins. With stored weights at most 255, $k\le200$ and $m\le8000$, the total magnitude of contributions is bounded by $200\cdot8000\cdot255<2^{31}$. Signed 32-bit arithmetic therefore suffices for these sums. The numerical optimizer only proposes weights. An unsuccessful weight search supplies no proof.
 \section{Reproducibility and scope}
-The directory \path{erdos-687/} includes the eight certificates, verification code, search programs and replay logs. For the tested configuration, use Python 3.12, NumPy 2.3.5 and a C++17 compiler. Run these commands from that directory.
+Use Python 3.12, NumPy 2.3.5 and a C++17 compiler in \path{erdos-687/}. The last command checks the two examples from Azi \cite{azi} separately using standard Python.
 \begin{verbatim}
 python -m pip install -r requirements.txt
 python verification/run_all.py --upper both
 python verification/test_rejections.py
+python verification/check_azi_100.py
 \end{verbatim}
-The runner checks the eight file digests and both upper file headers. It then checks all lower witnesses directly and replays both upper tables in C++ and NumPy. For a single upper implementation, select \texttt{--upper numpy} or \texttt{--upper cpp}. The rejection tests check the specific diagnostic for each alteration. Both upper implementations test the same three corruptions. The lower verifier tests three other corruptions. All nine checks passed locally on 22 December 2026.
+The runner checks the eight file digests and the upper headers before verifying the six lower witnesses and both upper tables. The rejection tests cover three lower corruptions and three upper corruptions per implementation. All nine tests passed on 22 and 28 December 2026. The two examples from Azi required $4{,}142$ additional gcd evaluations, including endpoints.
 
-This study supplies finite bounds. The original optimization runs have not all been repeated. External review, an exhaustive comparison with prior results and proof-assistant verification remain outstanding. We make no claim to a prize.
+\paragraph{Scope of the external check.}
+On 23 December 2026, Erd\H{o}s Problem a Day \cite{review} marked the partial result in
+\href{https://github.com/ENVDEVAI-XP3R1MENT/erdos-research/tree/30ab0eb9833cbd96af22c569d131b2411065d9cc/erdos-687}{v0.1.1 (commit \texttt{30ab0eb})} as \textsc{verified}. Its Claude Sonnet 5.6 reviewer reran the supplied checks and examined Section~4 and the NumPy verifier. The review did not cover the search code or the separate check of Azi's examples added in v0.1.2. The original optimization runs have not all been repeated. Human peer review and proof-assistant verification remain open.
 
 \paragraph{Contributions and disclosure.}
-\href{https://orcid.org/0009-0006-9621-4178}{Victor Manuel Ruidias Gir\'on} directed the project and selected the problem. His role as project director does not imply authorship of the mathematical proof. OpenAI Codex and ChatGPT generated the search and verification code, computed the certificates, developed the mathematical arguments and drafted and revised the text under human direction. Both implementations were run within the project. Independent human replication and peer review are pending.
+\href{https://orcid.org/0009-0006-9621-4178}{Victor Manuel Ruidias Gir\'on} directed the project, selected the problem and undertook a preliminary reading. This role carries no attribution of the proof. OpenAI Codex and ChatGPT generated the search and verification code, computed the certificates, developed the arguments and drafted and revised the text under human direction.
 
 \paragraph{Data and code.}
-The review package is prepared for the
-\href{https://github.com/ENVDEVAI-XP3R1MENT/erdos-research}{XP3R1MENT research repository}. The file \path{search/README.md} documents the seed data, attribution and optional search commands. The file \path{audit/replay.log} records the local results.
+The \href{https://github.com/ENVDEVAI-XP3R1MENT/erdos-research}{XP3R1MENT repository} documents seed data in \path{search/README.md} and the local checks in \path{audit/REVIEW.md}. These finite estimates leave the general problem open. We make no prize claim.
 \clearpage
 \begin{thebibliography}{10}
 \bibitem{catalogue} Formal Conjectures, \emph{Erd\H{o}s problem 687}, statement and status, accessed 22 Dec. 2026. \href{https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/\%C2\%AB687\%C2\%BB/}{Source}.
@@ -150,5 +157,7 @@ The review package is prepared for the
 \bibitem{weeks2} A. Weeks, \emph{Explicit polynomial bounds for Jacobsthal's function}, Hexagon preprint, Nov. 2026. \href{https://hexagonmath.org/2611.01459v1}{hexagon:2611.01459v1}.
 \bibitem{openai} OpenAI, \emph{A quadratic bound for Jacobsthal's function}, preprint, 25 Sep. 2026. \href{https://github.com/openai/math/blob/main/lean/docs/021.md}{Updated formalization notes and bound}.
 \bibitem{banthia} R. Banthia, \emph{A logarithmic gain for unrestricted prime coverings}, 2026. \href{https://delphi.science/r/palomar/PALOMAR-2026-12-04-000091}{Palomar registry}.
+\bibitem{azi} A.~C. Azi, \emph{A gap of 2070 for the 100th primorial - Jacobsthal, Function}, Zenodo, v1, 17 Dec. 2026, pp.~1--2. \href{https://doi.org/10.5281/zenodo.25309609}{doi:10.5281/zenodo.25309609}.
+\bibitem{review} Erd\H{o}s Problem a Day, \emph{Review of XP3R1MENT's partial result on Erd\H{o}s problem 687}, 23 Dec. 2026. \href{https://erdosproblemaday.com/submission/sv9prm}{Submission sv9prm}.
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,3 @@
+PASS q=233 n=53936 M=54169 N=54168 pairs=1467059028 edges=6296658 delta=232 max_blue=53935 degree_counts=28366,25264,538 two_edge_paths=1457597146 repeated_pairs=0
+PASS q=257 n=65660 M=65917 N=65916 pairs=2172426570 edges=8453316 delta=256 max_blue=65659 degree_counts=34376,30944,596 two_edge_paths=2159725652 repeated_pairs=0
+PASS q=281 n=78536 M=78817 N=78816 pairs=3105941520 edges=11053494 delta=280 max_blue=78535 degree_counts=40968,37188,660 two_edge_paths=3089335860 repeated_pairs=0

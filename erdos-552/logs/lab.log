@@ -1,0 +1,9 @@
+PASS q=233 mode=original N=54168 edges=6296658 min_red=232 max_blue=53935 histogram=232:28366,233:25264,234:538
+PASS q=233 mode=control N=54168 edges=6296657 min_red=231 max_blue=53936 histogram=231:122,232:28231,233:25170,234:645
+PASS q=233 paths=54288 destinations=54168 excess=120 odd_sum=12621377
+PASS q=257 mode=original N=65916 edges=8453316 min_red=256 max_blue=65659 histogram=256:34376,257:30944,258:596
+PASS q=257 mode=control N=65916 edges=8453315 min_red=255 max_blue=65660 histogram=255:133,256:34232,257:30835,258:716
+PASS q=257 paths=66048 destinations=65916 excess=132 odd_sum=16940669
+PASS q=281 mode=original N=78816 edges=11053494 min_red=280 max_blue=78535 histogram=280:40968,281:37188,282:660
+PASS q=281 mode=control N=78816 edges=11053493 min_red=279 max_blue=78536 histogram=279:146,280:40809,281:37070,282:791
+PASS q=281 paths=78960 destinations=78816 excess=144 odd_sum=22147577

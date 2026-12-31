@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,geometry,hyperref}
+\geometry{left=25.5mm,right=25.5mm,top=24mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=29pt}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{ink}{HTML}{152D45}
+\definecolor{muted}{HTML}{42566A}
+\hypersetup{pdftitle={Two secants and exact cycle-star Ramsey numbers},pdfsubject={XP-MATH-002 | Erdős 552 and 85 | Review draft 0.1.1},pdfauthor={XP3R1MENT},colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}XP3R1MENT\quad \textcolor{accent}{/}\quad XP-MATH-002}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}GRAPH THEORY\qquad ERD\H{O}S 552 \& 85}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}REVIEW DRAFT\quad v0.1.1\quad / \quad 30 DEC 2026\quad / \quad NOT PEER REVIEWED}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\F}{\mathbb{F}_q}
+\newcommand{\RR}{R(C_4,K_{1,n})}
+\newcommand{\heading}[2]{\par\noindent{\color{accent}\sffamily\bfseries\small #1}\quad{\color{ink}\bfseries\Large #2}\par\vspace{5pt}}
+\newcommand{\sub}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\quad}
+\newcommand{\sq}{\mathcal D}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\setlength{\parindent}{0pt}
+\linespread{1.08}
+\setlength{\parskip}{5.5pt plus 1pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\color{ink}\LARGE\bfseries Two secants and exact cycle--star\\[2pt] Ramsey numbers\par}
+\vspace{4pt}
+{\sffamily\small XP3R1MENT\qquad Project director \enspace V\'ictor Manuel Ruidias Gir\'on\quad
+\href{https://orcid.org/0009-0006-9621-4178}{ORCID 0009-0006-9621-4178}\par}
+\medskip
+\textbf{Abstract.}
+We give a direct construction for the even parameter $t=(q+7)/2$ in the family
+$R(C_4,K_{1,q(q-1)-t})=q^2-t$. It works over every finite field of order $q\equiv1\pmod8$ in which $2$ is a fourth power. An elementary argument produces infinitely many such prime orders. We also give a geometric proof of a previously reported restriction on two-line deletions and discuss $q=13$. The argument also gives exact minimum-degree thresholds at a range of odd orders.
+
+\medskip
+\heading{01}{Main result}
+Write $R(n)=\RR$, with $n$ the number of leaves. All graphs are finite, simple and undirected. A four-cycle may have chords. A $C_4$-free graph of order $N$ with minimum degree at least $N-n$ has complement of maximum degree at most $n-1$, so $R(n)>N$.
+
+\begin{theorem}\label{main}
+Let $q$ be a prime power with $q\equiv1\pmod8$ and $2^{(q-1)/4}=1$ in $\F$. Set
+\[
+T=(q+7)/2,\qquad M=q^2-T,\qquad n=M-q.
+\]
+Then $R(n)=M$. In fact, $R(q(q-1)-t)=q^2-t$ for every even $2\le t\le T$.
+\end{theorem}
+Since $\F^\times$ is cyclic, the field condition means $v^4=2$ has a solution. For the endpoint $t=T$, the three witnesses provided here, for $q=233,257,281$ respectively, give
+\[
+R(53936)=54169,\qquad R(65660)=65917,\qquad R(78536)=78817.
+\]
+
+\sub{Prior work and scope.} The abstract of Zhang, Chen and Cheng \hyperref[r1]{[1]} gives the even range through $2\lceil q/4\rceil$. The survey \hyperref[r2]{[2, Thm.~2.6]} prints a floor. Here $T=2\lceil q/4\rceil+2$. Beltran \hyperref[r3]{[3]} already treats this endpoint using two lines and lifts from eleven bases. The results overlap, for example at $q=73,89,113$. Our three displayed primes are outside his table and the powers of those bases. We propose a direct formula for the indicated fields, including infinitely many primes. Ameztoy's public summary \hyperref[r5]{[5]} already reports the two-line deletion bound discussed in Section~5. We claim no priority for that bound or for the case $q=13$, and make no general priority claim.
+
+\sub{Upper bound by parity.} Let $m=q^2-t$ for any even $2\le t\le T$. In a $C_4$-free graph of order $m$ and minimum degree at least $q$, a degree-$d$ vertex starts at least $d(q-1)$ nonreturning walks of length two. A repeated end would give a four-cycle. Hence $d(q-1)\le m-1<(q+1)(q-1)$, forcing $d=q$ everywhere. Both $m$ and $q$ are odd, contradicting even degree sum. The lack of a blue star on $m-q$ leaves would require red minimum degree at least $q$. Thus this known argument gives $R(m-q)\le m$. The task is to construct a graph on $m-1$ vertices of minimum degree at least $q-1$.
+\newpage
+\heading{02}{The polar graph and a sufficient condition}
+Let $F=\F$ have odd characteristic. On the projective plane $\mathrm{PG}(2,F)$ take the symmetric form
+\[
+ \beta((X,Y,Z),(X',Y',Z'))=XY'+X'Y-2ZZ'.
+\]
+Join \emph{distinct} points when $\beta=0$. The polar $P^\perp$ is a line of $q+1$ points. The form is nonsingular, so two distinct points have distinct polar lines meeting in exactly one point. Thus they have at most one common neighbour, which excludes $C_4$. A point has degree $q$ on the conic $XY=Z^2$ and $q+1$ elsewhere. We call conic points absolute.
+
+For $a\ne0$ define
+\[
+ L_a:\ X=a^2Y,\qquad P_a(s)=[a:a^{-1}:s]\ (s\in F),\qquad
+ p_a=[a:-a^{-1}:0].
+\]
+The points of $L_a$ are the $P_a(s)$ and $z=[0:0:1]$. Its pole is $p_a$.
+Choose $r$ with $r^2\notin\{0,1,-1\}$, and put $c=(r+r^{-1})/2$. The lines $L_1,L_r$ meet at $z$. The two poles are distinct and lie off both lines.
+
+Delete both poles and $z$. On $L_1$ retain just the $P_1(x)$ with $x\in A$, and on $L_r$ just the $P_r(y)$ with $y\in B$. Retain every other point off the lines. The remaining order is
+\begin{equation}\label{count}
+ q^2+q+1-(2q+1)-2+|A|+|B|=q^2-q-2+|A|+|B|.
+\end{equation}
+Let $g(t)=(t+t^{-1})/2$ for $t\in F^\times$.
+
+\begin{lemma}\label{loss}
+Suppose neither $A$ nor $B$ contains $\pm1$. The remaining graph has minimum degree at least $q-1$ if both of the following conditions hold.
+\begin{enumerate}
+\item For $t\in F^\times\setminus\{\pm1,\pm r\}$, either $g(t)\in A$ or $g(t/r)\in B$.
+\item For $s\ne0$ retained on either line, $1/s$ is retained on that line or $c/s$ is retained on the other.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Off the lines a survivor is adjacent to neither pole and loses at most one point on each line. Only an absolute point needs extra care. The two points $[1:0:0],[0:1:0]$ have polars meeting both lines at $z$, so each loses just one neighbour. Every other absolute point is $[t:t^{-1}:1]$. Its polar meets the lines at parameters $g(t),g(t/r)$, and condition 1 saves at least one of these neighbours whenever the point survives.
+
+On a line every survivor is nonabsolute. It loses its own pole and is adjacent to no other pole. For $s=0$ both intersections of its polar with the two lines are $z$. Otherwise they have respective parameters $1/s$ and $c/s$, by substitution in $\beta$. Condition 2 limits the total loss to two.
+\end{proof}
+
+\textbf{A useful identity.} If $x=g(t)$ and $y=g(t/r)$, expanding gives
+\begin{equation}\label{key}
+ (x-cy)^2=(c^2-1)(y^2-1).
+\end{equation}
+Indeed, with $w=t/r$ one has $x-cy=(r-r^{-1})(w-w^{-1})/4$.
+\newpage
+\heading{03}{A uniform choice of survivors}
+Assume the hypotheses of Theorem~\ref{main}. Choose $i^2=-1$ and $v^4=2$ in $F$. Put
+\[
+ \sq=\{s\in F:s^2-1\ \text{is a nonzero square}\}.
+\]
+For a line point $P_a(s)$, membership in $\sq$ means that its polar meets the conic in two distinct points. The map $g$ on $F^\times\setminus\{\pm1\}$ has image $\sq$ and fibres $\{t,t^{-1}\}$, by solving $t^2-2st+1=0$. Hence $|\sq|=(q-3)/2$. It contains $0$. Its nonzero part is closed under inversion since $(1/s)^2-1=-(s^2-1)/s^2$.
+
+\sub{Generic case, characteristic different from 3 and 11.}
+Take
+\[
+ r=(1+i)/v^2,\quad r^2=i,\quad c^2=1/2,\quad u=iv^2=(rv)^2,\quad u^2=-2.
+\]
+Define the sets
+\[
+ A=\{s:s^2\in\{0,\tfrac12+u,\tfrac12-u\}\},\qquad
+ Y=\{s:s^2\in\{\tfrac12,2,-1\}\},\qquad B=\sq\setminus Y.
+\]
+We have $\tfrac12\pm u=(1\pm u/2)^2$ and $\tfrac12\pm u-1=-(1\mp u/2)^2$.
+The values $\tfrac12\pm u$ are distinct, nonzero and different from $1$, since $u^2=-2$ and the characteristic is not 3. Thus $A\subseteq\sq$ and $|A|=5$.
+The three values defining $Y$ are distinct nonzero squares, and subtracting $1$ gives $-1/2,1,-2$, all nonzero squares. Hence $Y\subseteq\sq$, $|Y|=6$, and $Y$ is closed under inversion.
+
+For condition 1, $y=g(t/r)$ belongs to $\sq$. If $y\in Y$, equation \eqref{key} gives
+\[
+ (x^2-\tfrac12)^2=y^2(1-y^2),\qquad x=g(t).
+\]
+To see this, square $x^2+y^2-\tfrac12=2cxy$ and cancel $2x^2y^2$.
+Thus $y^2=1/2$ gives $x^2\in\{0,1\}$, and $y^2\in\{2,-1\}$ gives $x^2=\tfrac12\pm u$. The option $x^2=1$ is excluded by $t\ne\pm1$, proving $x\in A$.
+
+For condition 2, $B\setminus\{0\}$ is closed under inversion. If $s\in A\setminus\{0\}$, then
+\[
+ (c/s)^2-1=\frac{\mp u}{s^2},\qquad (c/s)^2=\frac1{1\pm2u}.
+\]
+Both $u$ and $-u$ are nonzero squares. If the last fraction were $1/2,2$ or $-1$, respectively, then $u^2$ would be $1/4,1/16$ or $1$. Comparing with $-2$ would force characteristic $3$ or $11$. Consequently $c/s\in B$.
+
+\sub{Characteristic 3.} Use the same $r$, but $A=\{0\}$ and $Y=\{\pm i\}$, with $B=\sq\setminus Y$. Here $i^2=1/2$, so the same identity forces $x=0$ whenever $y\in Y$ and $t\ne\pm1$. Indeed $i^2-1=1$ in this characteristic and $i^{-1}=-i$, so $Y\subseteq\sq$ and the inversion condition on $B$ is unchanged. The set $A$ has no nonzero element.
+\newpage
+\heading{04}{Completing the proof and varying the order}
+\sub{Characteristic 11.}
+Set $r=3i$ and $c=5i$, so $r^2=2$, $c^2=8$. Use
+\[
+ A=\{\pm2,\pm4\},\qquad Y=\{0,\pm2i,\pm5i\},\qquad B=\sq\setminus Y .
+\]
+All nonzero elements of $\mathbb F_{11}$ are squares in $F$ since $i\in F$ and $-1$ is a nonsquare in $\mathbb F_{11}$. This gives $A,Y\subseteq\sq$ by direct substitution. The set $Y\setminus\{0\}$ is closed under inversion. For $s=\pm2,\pm4$ the cross parameters $c/s$ are in $\{\pm3i,\pm4i\}\subseteq B$. Equation \eqref{key} gives the remaining check in characteristic 11.
+\[
+\begin{array}{c|ccc}
+y & 0 & 2i & 5i\\ \hline
+x & \pm2 & 4,-2 & 4,1
+\end{array}
+\]
+Negating $y$ negates the possibilities for $x$. As before $x=\pm1$ cannot occur for the parameters in Lemma~\ref{loss}. This verifies both conditions.
+
+\sub{Endpoint.} In all three cases $|Y|=|A|+1$, hence $|A|+|B|=(q-5)/2$. By \eqref{count} the graph has $N=q^2-(q+9)/2=M-1$ vertices. Its minimum degree is at least $q-1$, proving $R(M-q)\ge M$. The upper bound on page 1 gives equality.
+
+\sub{Restoring vertices.} We can attain every order from $N$ to $q^2+q-5$ while maintaining minimum degree at least $q-1$. First restore any missing zero parameters, then $z$. Each zero parameter loses at most its own pole and $z$. Once both zero parameters are present, $z$ loses only the poles. This gives a chain with either one or three steps, any prefix of which may be used.
+
+On each line partition $F^\times\setminus\{\pm1\}$ into inverse pairs. For each pair with a missing entry, we may restore its missing entries as one block of size one or two, since each newly added vertex then has its inverse and loses at most its pole and one opposite-line point. This works even without the initial chain. Existing degrees only increase. Combining arbitrary prefixes with these blocks realizes every increment by induction, since an interval of consecutive increments starting with $0,1$ has no gap when combined with its translate by one or two. At the end only two poles and four absolute points are absent.
+
+Taking order $q^2-t-1$ gives the lower bound for each even $2\le t\le T$, completing Theorem~\ref{main}. At odd orders the same parity argument gives the following consequence.
+
+\begin{cor}\label{threshold}
+Write $f(m)$ for the least minimum degree forcing a four-cycle at order $m$, as in Erd\H{o}s problem 85 \hyperref[r4]{[4]}. For every $q$ in Theorem~\ref{main},
+\[
+ f(m)=q\quad\text{for every odd integer } m \text{ with } M\le m\le q^2-2 .
+\]
+\end{cor}
+Indeed the restored graph on $m$ vertices gives $f(m)\ge q$ and the two-walk count and parity give $f(m)\le q$. This does not decide eventual monotonicity of $f$.
+\newpage
+\heading{05}{A limit on deletions and the case of 13}
+{\small Ameztoy \hyperref[r5]{[5]} reports the same bound $2|D|\le 3q+11$ for a deletion set $D$ supported on two lines and their poles, in a more general setting. The review also discusses $q=13$. We give the details for our model to show where the construction stops.\par}
+\begin{prop}\label{limit}
+In the polar graph of Section 2 over any odd field of order $q\ge5$, allow deletions only on two distinct lines and at their two poles. Every resulting induced graph of minimum degree at least $q-1$ has at least $q^2-(q+9)/2$ vertices. If equality holds then $q\equiv1\pmod4$. Equality is impossible at $q=13$.
+\end{prop}
+\begin{proof}
+There are $q+1$ absolute points. A line contains at most two, by restriction of the conic equation to a line (the nonsingular conic has no line component). Every absolute pole lies on its line. Hence at least $q-3$ absolute points survive off the lines. At most two have a polar through the intersection $z$ of the lines, since those points lie on $z^\perp$.
+
+At least $q-5$ surviving absolute points thus have polars meeting the two lines in distinct points. Since each can lose at most one neighbour, at least one of those two intersections must survive. Each retained line point accounts for at most two absolute points. Thus at least $(q-5)/2$ of the $2q+1$ line points remain. At most two further points can be deleted. Subtracting from $q^2+q+1$ gives the bound.
+
+\textbf{Equality.} Both poles must be deleted outside the lines. The lines contain four distinct absolute points in total. Exactly two further absolute points have polars through $z$. Each retained line point accounts for two of the other $q-5$ absolute points and each of these is accounted for once. In particular $z$ and the four absolute line points have been deleted. No two distinct absolute points are orthogonal, since then their line would lie on the conic.
+
+Take representatives for the two absolute points on $z^\perp$ as the first two basis vectors, and $z$ as the third. The first two pair nontrivially, $z$ is nonabsolute and is orthogonal to both. Rescaling the form and one basis vector therefore gives $\beta$ of Section 2. The secants through $z$ have equations $X=a^2Y$, since each contains two absolute points. Scaling $X,Y$ by reciprocal factors puts them in the form $L_1,L_r$, with $r^2\ne\pm1$ since the poles lie off the lines.
+
+Label $t\in F^\times\setminus\{\pm1,\pm r\}$ by the unique line retaining its polar intersection. Give $\pm1$ the first label and $\pm r$ the second. The first label is invariant under $t\mapsto1/t$ because $g(t)=g(1/t)$, and the second under $t\mapsto r^2/t$ because $g(t/r)=g(r/t)$. These statements extend across the exceptional parameters because their own involutions fix them and no retained point accounts for an excluded absolute point. Hence both involutions preserve the labelling. So does $t\mapsto r^2t$. If $r$ has odd order then $r\in\langle r^2\rangle$. If its order is $2k$ for odd $k$, then $-r=r^{k+1}\in\langle r^2\rangle$. Either case contradicts the different labels of $1$ and $\pm r$. Thus $4$ divides the order of $r$, so $q\equiv1\pmod4$.
+
+For $q=13$, $r$ must have order 12 since $r^2=-1$ is excluded. The labels are the two cosets of the subgroup of order 6. On either line the retained parameters are therefore $g(h)$ for $h^6=1$, $h\ne\pm1$, namely $\pm1/2$. Indeed $h$ has order 3 or 6, so $h+h^{-1}=\pm1$. Also $r^2$ has order 6, giving $r^2+r^{-2}=1$. But $P_1(1/2)$ loses $p_1$, $P_1(2)$ and $P_r(2c)$, since $(2c)^2=3\ne1/4$ in $\mathbb F_{13}$. This contradicts the degree requirement.
+\end{proof}
+\newpage
+\heading{06}{Infinitely many primes and finite checks}
+\sub{Prime orders.} Given any finite list of primes, take an integer $b>1$ divisible by them all and by 6. Put $U=b^4-6b^2-1$ and $V=4b(b^2-1)$. Every prime divisor $p$ of $U^2+V^2>1$ is outside the list and is neither 2 nor 3 since the sum is $1$ modulo $b$. Moreover $p\nmid V$, as $b=0,\pm1$ modulo $p$ would give $U=-1$ or $-6$. In $\mathbb F_p$, set $i=-U/V$. Then $i^2=-1$ and $(b+i)^4-2=U+iV=0$. Writing $v=b+i$, the element $(1+i)/v^2$ squares to $i$ and has order eight. Thus $p\equiv1\pmod8$ and $2$ is a fourth power. This proves infinitude without a distribution theorem.
+
+\sub{Computational checks.} The proof is self-contained. The Python checker constructs the deletion sets, counts degrees by polar incidences in 19 fields, and checks the restoration blocks. A C++17 checker reads only the primes and deleted point indices. It builds edges directly from $\beta$, tests every unordered pair for adjacency and checks for repeated endpoints among two-edge paths with a fixed start and a larger end.
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$q$ & $n$ & $N$ & edges & $\delta$ & paths checked\\
+\midrule
+233 & 53\,936 & 54\,168 & 6\,296\,658 & 232 & 1\,457\,597\,146\\
+257 & 65\,660 & 65\,916 & 8\,453\,316 & 256 & 2\,159\,725\,652\\
+281 & 78\,536 & 78\,816 & 11\,053\,494 & 280 & 3\,089\,335\,860\\
+\bottomrule
+\end{tabular}
+\end{center}
+No endpoint pair repeated within a graph. For $q=233$ the choices $i=89$, $v=28$ give $r=97$ and $A=\{0,61,63,170,172\}$. The graph has 28\,366 vertices of degree 232, 25\,264 of degree 233 and 538 of degree 234. At $q=13$ an additional check tried all $4\binom{27}{4}=70\,200$ normalized choices under the equality conditions of Proposition~\ref{limit}. None worked. This only excludes the indicated deletion model for a 158-vertex witness at $n=146$.
+
+\sub{Scope and disclosure.} At the endpoint, $n=(q-1)^2+(q-9)/2$ and $R(n)=n+q>n+\sqrt n$. These results leave the unbounded deficit question in problem 552 open. V\'ictor Manuel Ruidias Gir\'on directs the project and selected this research direction. He used the interactive lab for $q=233$, including its altered control. The proof is not attributed to him. OpenAI ChatGPT and Codex developed the construction, proof, software and text. The checks are internal. Independent review, formal verification and a full priority assessment are pending.
+\medskip
+
+{\color{ink}\bfseries Selected references}\par
+{\footnotesize
+\begin{list}{}{\setlength{\leftmargin}{6mm}\setlength{\itemindent}{0pt}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}}
+\item[{\color{accent}[1]}]\phantomsection\label{r1} X. Zhang, Y. Chen and T. C. E. Cheng, \emph{Some values of Ramsey numbers for $C_4$ versus stars}, Finite Fields Appl. 45 (2017), 73--85. \href{https://doi.org/10.1016/j.ffa.2016.11.012}{DOI 10.1016/j.ffa.2016.11.012}.
+\item[{\color{accent}[2]}]\phantomsection\label{r2} Y. Chen, X. Zhang and Y. Zhang, \emph{Star-quadrilateral Ramsey Number and Beyond}, Adv. Math. (China) 54 (2025), 292--314. \href{https://doi.org/10.11845/sxjz.2024006a}{DOI 10.11845/sxjz.2024006a}.
+\item[{\color{accent}[3]}]\phantomsection\label{r3} J. Beltran, \emph{Erd\H{o}s 552} (two-secants construction and extension lemma), 27 Dec. 2026, \href{https://erdosproblemaday.com/submission/exzh01}{submission exzh01}, Sections 3--4. Source of the two-line approach and endpoint parameter.
+\item[{\color{accent}[4]}]\phantomsection\label{r4} Erd\H{o}s Problem a Day, \href{https://erdosproblemaday.com/problem/85}{problem 85}, \href{https://erdosproblemaday.com/problem/552}{problem 552} and B. Stolzberg's \href{https://erdosproblemaday.com/submission/joz06t}{submission joz06t} on the 146-leaf case. Accessed 28--30 Dec. 2026.
+\item[{\color{accent}[5]}]\phantomsection\label{r5} I. Ameztoy, \emph{Erd\H{o}s 552}, 28 Dec. 2026, \href{https://erdosproblemaday.com/submission/1rhdoe}{submission 1rhdoe}. Public summary and review of the two-line deletion bound. The underlying private files were not consulted.
+\end{list}}
+\end{document}

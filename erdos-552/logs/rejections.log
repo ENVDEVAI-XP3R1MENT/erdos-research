@@ -1,0 +1,5 @@
+PASS rejected truncated (invalid or missing index)
+PASS rejected duplicate (duplicate index)
+PASS rejected out of range (invalid or missing index)
+PASS rejected extra (trailing input)
+PASS rejected changed deletion (degree out of range)

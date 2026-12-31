@@ -1,0 +1,28 @@
+PASS q=9 range=72..85 prefix=1 singletons=0 pairs=6
+PASS q=49 range=2372..2445 prefix=1 singletons=4 pairs=34
+PASS q=73 range=5288..5397 prefix=1 singletons=4 pairs=52
+PASS q=81 range=6516..6637 prefix=1 singletons=0 pairs=60
+PASS q=89 range=7872..8005 prefix=1 singletons=4 pairs=64
+PASS q=113 range=12708..12877 prefix=1 singletons=4 pairs=82
+PASS q=121 range=14576..14757 prefix=3 singletons=4 pairs=87
+PASS q=233 range=54168..54517 prefix=1 singletons=4 pairs=172
+PASS q=257 range=65916..66301 prefix=1 singletons=4 pairs=190
+PASS q=281 range=78816..79237 prefix=1 singletons=4 pairs=208
+PASS q=289 range=83372..83805 prefix=1 singletons=2 pairs=215
+PASS q=337 range=113396..113901 prefix=1 singletons=4 pairs=250
+PASS q=353 range=124428..124957 prefix=1 singletons=4 pairs=262
+PASS q=577 range=332636..333501 prefix=1 singletons=4 pairs=430
+PASS q=593 range=351348..352237 prefix=1 singletons=4 pairs=442
+PASS q=601 range=360896..361797 prefix=1 singletons=4 pairs=448
+PASS q=617 range=380376..381301 prefix=1 singletons=4 pairs=460
+PASS q=625 range=390308..391245 prefix=1 singletons=0 pairs=468
+PASS q=881 range=775716..777037 prefix=1 singletons=4 pairs=658
+PASS q=13 normalized_subsets=70200 valid=0 scope=two-lines-and-poles
+PASS old q=8 added=2 N=58 edges=212 min_degree=7 C4=0
+PASS old q=8 added=3 N=59 edges=220 min_degree=7 C4=0
+PASS old q=16 added=2 N=242 edges=1832 min_degree=15 C4=0
+PASS old q=16 added=3 N=243 edges=1848 min_degree=15 C4=0
+PASS old q=32 added=2 N=994 edges=15440 min_degree=31 C4=0
+PASS old q=32 added=3 N=995 edges=15472 min_degree=31 C4=0
+PASS old q=64 added=2 N=4034 edges=127136 min_degree=63 C4=0
+PASS old q=64 added=3 N=4035 edges=127200 min_degree=63 C4=0

@@ -1,9 +1,11 @@
 # Two secants and exact cycle–star Ramsey numbers
 
-**XP3R1MENT · XP-MATH-002 · v0.1.1 · 30 December 2026**  
+**XP3R1MENT · XP-MATH-002 · v0.1.2 · 30 December 2026**  
 Partial result proposed for [Erdős problem 552](https://erdosproblemaday.com/problem/552) · Review draft
 
 [Manuscript](manuscript/paper.pdf) · [LaTeX](manuscript/paper.tex) · [Degree checks](logs/degree_checks.csv) · [Graph checks](logs/graph.log) · [Spanish lab](lab/ramsey-es.html)
+
+This revision retypesets the paper and works through the case q = 233 in Section 6.3. The theorem, three witness files, verification programs, laboratory and logs are unchanged from [v0.1.1](https://github.com/ENVDEVAI-XP3R1MENT/erdos-research/tree/a6aeb3300cfb3c35ed394fc365905a77cb5f1531/erdos-552).
 
 ## Claim for review
 

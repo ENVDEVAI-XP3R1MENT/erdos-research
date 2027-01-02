@@ -5,7 +5,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=teal,urlcolor=blue]{hyperref}
 \hypersetup{pdftitle={Two secants and exact cycle-star Ramsey numbers},
-  pdfauthor={XP3R1MENT},pdfsubject={XP-MATH-002 | Erdős 552 | Review draft 0.1.2},
+  pdfauthor={XP3R1MENT},pdfsubject={XP-MATH-002 | Erdős 552 | Review draft 0.1.3},
   pdfkeywords={Ramsey numbers, polarity graphs, four-cycles, stars, finite fields}}
 \newcommand{\F}{\mathbb{F}_q}
 \newcommand{\RR}{R(C_4,K_{1,n})}
@@ -13,7 +13,7 @@
 \newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\quad}
 \newcommand{\director}{V\'ictor Manuel Ruidias Gir\'on}
 \newcommand{\orcid}{https://orcid.org/0009-0006-9621-4178}
-\newcommand{\archive}{https://github.com/ENVDEVAI-XP3R1MENT/erdos-research/tree/a6aeb3300cfb3c35ed394fc365905a77cb5f1531/erdos-552}
+\newcommand{\archive}{https://github.com/ENVDEVAI-XP3R1MENT/erdos-research/tree/278d4ce3fa2327887a580a7315a61ccf0ae41030/erdos-552}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{prop}[theorem]{Proposition}
@@ -27,26 +27,26 @@
 \author{XP3R1MENT\\[9pt]
   \small\textbf{Project director}\quad\ \director \quad\
   \href{\orcid}{ORCID 0009-0006-9621-4178}}
-\date{\vspace{-3.5pt}\small 30 December 2026}
+\date{\vspace{-3.5pt}\small 1 January 2027}
 
 \begin{document}
 \maketitle
 \vspace{-17.4pt}
 \begin{center}
-\small Research note XP-MATH-002 $\cdot$ Review draft v0.1.2 $\cdot$ Not peer reviewed
+\small Research note XP-MATH-002 $\cdot$ Review draft v0.1.3 $\cdot$ Not peer reviewed
 \end{center}
 \vspace{-17.3pt}
 \begin{abstract}
-Let $R(n)$ be the Ramsey number of a four-cycle versus a star with $n$ leaves.
-For prime powers $q\equiv1\pmod 8$ such that $2$ is a fourth power in $\F$,
-we give a direct construction for $R(q(q-1)-t)=q^2-t$ at $t=(q+7)/2$.
-The construction specifies which points to retain on two secants of a conic
-in a finite projective plane. Restoring points in blocks of size at most
-two gives the same formula for every smaller positive even $t$.
-An elementary argument yields infinitely many primes satisfying the field
-conditions. We supply explicit witnesses for $q=233,257,281$ and examine
-a restriction on two-line deletions. The resulting values leave open the
-question of an unbounded deficit below $n+\sqrt n$.
+Let $R(n)$ denote the Ramsey number of a four-cycle versus a star with $n$ leaves.
+For prime powers $q\equiv1\pmod8$ with $2$ a fourth power in $\F$, we
+give a direct construction for $R(q(q-1)-t)=q^2-t$ at $t=(q+7)/2$.
+The construction specifies which points to keep on two secants of a conic.
+Ayesa gave the same rule in characteristic greater than $11$. Our focus is
+the explicit choice of points in characteristics $3$ and $11$, where Beltran's
+extension lemma already covers the orders in question. We recover smaller
+positive even $t$ by restoring vertices, and give reproducible examples for
+$q=233,257,281$. We claim no new Ramsey values. The question of an
+unbounded deficit below $n+\sqrt n$ remains open.
 \end{abstract}
 \noindent\textbf{Keywords}\quad Ramsey numbers, four-cycles, stars, polarity graphs, finite fields.\\
 \textbf{MSC (2020)}\quad 05C55, 05C35, 05B25.
@@ -76,14 +76,13 @@ Here $n=(q-1)^2+(q-9)/2$ and $R(n)=n+q>n+\sqrt n$. These examples
 therefore lie above the threshold in the deficit question.
 
 \newpage
-\sub{Prior work.} The abstract of Zhang, Chen and Cheng \cite{zhang} gives
-the even range through $2\lceil q/4\rceil$. The survey \cite[Thm.~2.6]{survey}
-prints $2\lfloor q/4\rfloor$. Under our hypotheses $T=2\lceil q/4\rceil+2$.
-Beltran \cite{beltran} obtained this endpoint for several orders using two
-secants and lifted configurations from eleven bases. Our families overlap
-at $q=73,89,113$, among other orders. The primes $233,257,281$ lie outside
-his table and are not powers of those bases. Our rule selects points directly
-in each qualifying field.
+\sub{Prior work.} Zhang, Chen and Cheng \cite{zhang} state the even range through
+$2\lceil q/4\rceil=T-2$ in their abstract. The survey \cite[Thm.~2.6]{survey}
+prints $2\lfloor q/4\rfloor$. At $t=T$, Ayesa \cite{ayesa} gave the same
+two secants and point sets for characteristic $p>11$, including the three
+examples above. For $p=3,5,7,11$ the congruence on $q$ forces an even
+exponent. Beltran's extension lemma \cite{beltran} thus covers these orders
+from bases $9,25,49,121$, respectively. The case $q=9$ was already known.
 
 \sub{Upper bound by parity.}\label{parity} Put $m=q^2-t$ for any even $2\le t\le T$.
 Avoiding a blue star on $m-q$ leaves requires red minimum degree at least $q$.
@@ -146,6 +145,12 @@ Assume the hypotheses of Theorem~\ref{main}. Choose $i^2=-1$ and $v^4=2$ in $F$.
 \]
 For a line point $P_a(s)$, membership in $\sq$ means that its polar meets the conic in two distinct points. The map $g$ on $F^\times\setminus\{\pm1\}$ has image $\sq$ and fibres $\{t,t^{-1}\}$, by solving $t^2-2st+1=0$. Hence $|\sq|=(q-3)/2$. It contains $0$. Its nonzero part is closed under inversion since $(1/s)^2-1=-(s^2-1)/s^2$.
 
+\sub{The exceptional fields.} For $p\in\{3,11\}$ the admissible orders are exactly
+$q=3^{2m}$ and $q=11^{2m}$, respectively, for $m\ge1$. Indeed $p\equiv3\pmod8$
+forces the exponent to be even. Conversely, $4\mid p+1$ gives
+$p-1\mid(q-1)/4$ for $q=p^{2m}$, so $2^{(q-1)/4}=1$. The rules below
+select the points in the field itself without a search for a base configuration.
+
 \subsection{Characteristic different from 3 and 11}
 Take
 \[
@@ -189,6 +194,13 @@ x & \pm2 & 4,-2 & 4,1
 \]
 Negating $y$ negates the possibilities for $x$. As before $x=\pm1$ cannot occur for the parameters in Lemma~\ref{loss}. This verifies both conditions.
 
+
+\sub{Why the rule changes.} If one uses the rule of Section~3.1 in characteristic
+$11$, then $1/2=6$, $u=\pm3$ and $A=\{0,\pm3,\pm5\}$. For $s=\pm5$ we have
+$1/s\notin A$ and $(c/s)^2=6/3=2$, so $c/s\in Y$. Thus $P_1(s)$ loses its pole
+and both line neighbours, leaving degree $q-2$. At $q=121$ the check in
+Section~\ref{checks} finds precisely these two failures. The special rule above
+gives minimum degree $120$.
 
 \section{Completing the proof and varying the order}\label{restore}
 \sub{Endpoint.} In all three cases $|Y|=|A|+1$, hence $|A|+|B|=(q-5)/2$. By \eqref{count} the graph has $N=q^2-(q+9)/2=M-1$ vertices. Its minimum degree is at least $q-1$, proving $R(M-q)\ge M$. The upper bound in Section~\ref{mainsect} gives equality.
@@ -294,41 +306,53 @@ contradicting the handshaking lemma. Hence $R(53936)=54169$.
 
 \newpage
 \section{Reproducibility and scope}\label{checks}
-The \href{\archive}{XP3R1MENT repository} at commit
-\href{\archive}{\texttt{a6aeb33}} contains the data, code and logs used here.
-The witnesses and programs are unchanged from v0.1.1. Run the following
-commands from \texttt{erdos-552/} with Python 3.10 or later and a C++17 compiler.
+The \href{\archive}{reviewed draft v0.1.2} at commit
+\href{\archive}{\texttt{278d4ce}} contains the three witnesses and the original checks.
+For this revision, use Python 3.10 or later and a C++17 compiler in
+\texttt{erdos-552/}.
 \begin{small}
 \begin{verbatim}
 python3 -B verification/verify.py --extra
 python3 -B verification/extras.py
 python3 -B verification/check_lab.py
+python3 -B verification/check_char11.py
 g++ -O3 -std=c++17 verification/graph.cpp -o graph
 ./graph witnesses/q233.txt witnesses/q257.txt witnesses/q281.txt
 python3 -B verification/rejections.py ./graph
 \end{verbatim}
 \end{small}
-\noindent Compare the output with the corresponding files in \texttt{logs/}.
-These computations test the finite examples. The family rests on the
-argument in Sections~\ref{mainsect}--\ref{restore}.
+\noindent Compare the output with \texttt{logs/}. In this revision
+\texttt{check\_char11.py} counts neighbours at $q=121$ for all eight generic
+choices of $(i,v)$ and both special choices of $i$. This internal diagnostic
+and the explanatory paragraph in Section~3.3 were added after the review.
 
-\sub{Contributions and disclosure.}
-\href{\orcid}{\director} directs XP3R1MENT and selected the research direction.
-He used the interactive laboratory at $q=233$ to compare the original and
-altered degrees and completed the path count and parity exercise. This role
-carries no attribution of the proof. OpenAI ChatGPT and Codex developed
-the construction, mathematical argument, software and text under project
-direction. The checks are internal. Independent mathematical review and
-formal verification are pending. We make no priority claim.
+\sub{Scope of the review.} Erd\H{o}s Problem a Day \cite{review} marked
+Theorem~\ref{main} in v0.1.2 \textsc{verified} as a partial result. Its AI reviewer
+read the proof and rebuilt the graphs at $q=9,73,81,89,121$ with separate code.
+Our programs and witness files were outside that check. The review credits
+Ayesa's earlier submission \cite{ayesa} and identifies the direct rules in
+characteristics $3$ and $11$ as the distinction from \cite{beltran}.
+
+\sub{Contributions.} \href{\orcid}{\director} directs XP3R1MENT. He selected the topic,
+compared the original and altered degrees in the $q=233$ laboratory, and completed
+its path count and parity exercise. He claims no authorship of the proof.
+OpenAI ChatGPT and Codex developed the construction, argument, text and software.
+Human peer review and formal verification are pending. We claim no priority.
 
 \begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{4pt}
 \bibitem{problem} Erd\H{o}s Problem a Day, \emph{Ramsey number of 4-cycle versus star},
-\href{https://erdosproblemaday.com/problem/552}{problem 552}. Accessed 30 Dec. 2026.
+\href{https://erdosproblemaday.com/problem/552}{problem 552}. Accessed 1 Jan. 2027.
 \bibitem{zhang} X. Zhang, Y. Chen and T. C. E. Cheng, \emph{Some values of Ramsey numbers for $C_4$ versus stars}, Finite Fields Appl. 45 (2017), 73--85.
 \href{https://doi.org/10.1016/j.ffa.2016.11.012}{doi:10.1016/j.ffa.2016.11.012}.
 \bibitem{survey} Y. Chen, X. Zhang and Y. Zhang, \emph{Star-quadrilateral Ramsey Number and Beyond}, Adv. Math. (China) 54 (2025), 292--314.
 \href{https://doi.org/10.11845/sxjz.2024006a}{doi:10.11845/sxjz.2024006a}.
-\bibitem{beltran} J. Beltran, \emph{Erd\H{o}s 552}, two-secant construction and extension lemma, Sections 3--4, Erd\H{o}s Problem a Day, 27 Dec. 2026.
+\bibitem{ayesa} V. Ayesa, \emph{Erd\H{o}s 552}, algebraic construction for $p>11$,
+Erd\H{o}s Problem a Day, 30 Dec. 2026.
+\href{https://erdosproblemaday.com/submission/vfkqek}{Submission vfkqek} and
+\href{https://github.com/va360labs/erdos-mathmining/blob/bf3d5365890e79d8b52f6c5658616c2ddcf75831/552/PRUEBA.md}{proof at \texttt{bf3d536}}.
+\bibitem{beltran} J. Beltran, \emph{Erd\H{o}s 552}, extension lemma, Theorem 2 and its corollary, Erd\H{o}s Problem a Day, 27 Dec. 2026.
 \href{https://erdosproblemaday.com/submission/exzh01}{Submission exzh01}.
 \bibitem{p85} Erd\H{o}s Problem a Day, \emph{Minimum degree forcing a four-cycle},
 \href{https://erdosproblemaday.com/problem/85}{problem 85}. Accessed 28 Dec. 2026.
@@ -336,5 +360,8 @@ formal verification are pending. We make no priority claim.
 \href{https://erdosproblemaday.com/submission/1rhdoe}{Public summary and review of submission 1rhdoe}.
 \bibitem{stolzberg} B. Stolzberg, \emph{Erd\H{o}s 552}, the 146-leaf case, Erd\H{o}s Problem a Day, 26 Dec. 2026.
 \href{https://erdosproblemaday.com/submission/joz06t}{Submission joz06t}.
+\bibitem{review} Erd\H{o}s Problem a Day, \emph{Review of XP3R1MENT, Erd\H{o}s 552},
+XP-MATH-002 v0.1.2, 1 Jan. 2027.
+\href{https://erdosproblemaday.com/submission/3uruc9}{Submission 3uruc9}.
 \end{thebibliography}
 \end{document}

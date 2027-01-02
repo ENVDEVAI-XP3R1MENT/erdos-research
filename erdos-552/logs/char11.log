@@ -1,0 +1,11 @@
+EXPECTED FAILURE generic i=11 v=24 r=51 delta=119 low=[1:1:5],[1:1:6]
+EXPECTED FAILURE generic i=11 v=31 r=81 delta=119 low=[1:1:5],[1:1:6]
+EXPECTED FAILURE generic i=11 v=101 r=81 delta=119 low=[1:1:5],[1:1:6]
+EXPECTED FAILURE generic i=11 v=108 r=51 delta=119 low=[1:1:5],[1:1:6]
+PASS special i=11 r=33 N=14576 delta=120 histogram=[(120, 7880), (121, 6486), (122, 210)]
+EXPECTED FAILURE generic i=110 v=24 r=48 delta=119 low=[1:1:5],[1:1:6]
+EXPECTED FAILURE generic i=110 v=31 r=84 delta=119 low=[1:1:5],[1:1:6]
+EXPECTED FAILURE generic i=110 v=101 r=84 delta=119 low=[1:1:5],[1:1:6]
+EXPECTED FAILURE generic i=110 v=108 r=48 delta=119 low=[1:1:5],[1:1:6]
+PASS special i=110 r=88 N=14576 delta=120 histogram=[(120, 7880), (121, 6486), (122, 210)]
+PASS q=121 generic_controls=8 special_checks=2

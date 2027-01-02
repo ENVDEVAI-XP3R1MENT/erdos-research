@@ -9,7 +9,7 @@ This repository collects computer-assisted investigations of problems posed by P
 | Problem | Research topic | Status |
 |---|---|---|
 | [Erdős #687](erdos-687/) | Jacobsthal's function on primorials | Draft v0.1.2. [Verified partial result for v0.1.1](https://erdosproblemaday.com/submission/sv9prm) at Erdős Problem a Day. Specialist peer review pending. |
-| Erdős #552 | Cycle–star Ramsey numbers | Proposed formula for a subfamily. Literature and expert review pending. |
+| [Erdős #552](erdos-552/) | Cycle–star Ramsey numbers | Draft v0.1.3. [Verified partial result for v0.1.2](https://erdosproblemaday.com/submission/3uruc9) at Erdős Problem a Day (AI review). Specialist peer review pending. |
 | Erdős #85 | Minimum degree forcing a four-cycle | Proposed consequence of the cycle–star study. Review pending. |
 | Erdős #854 | Gaps between consecutive integers coprime to primorials | Finite computations. External verification pending. |
 
